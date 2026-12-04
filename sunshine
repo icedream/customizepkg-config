@@ -1,7 +1,16 @@
-patch#1#../1078-capture-enable-mouse-for-wayland.patch
+# Sunshine's Vulkan encoder acquires the compositor's KMS scanout dma-buf with
+# VK_IMAGE_LAYOUT_UNDEFINED as the old layout, which lets Mesa 26.3 discard the buffer
+# on the transition: the host display blanks and the client receives black frames
+# (upstream issue 6170). Apply the fix from PR 6156, not merged upstream yet.
+#
+# The AUR package is still at 2026.914.233613, below the 2026.1123.40502 that cachyos
+# ships, so build the 2026.1202.222431 release instead. The backports the AUR PKGBUILD
+# carries are all upstream by that point (openssl 4.1 signature length, crypto tests,
+# metainfo URLs) and boost now comes from the system instead of a pinned tarball.
+patch#pkgbuild#../sunshine.patches/pkgbuild-6156.patch
 
 # add +icedream.1 to final package version without disturbing the script
-replace#global#pkgver=#_pkgver=
+replace#global#^pkgver=#_pkgver=
 replace#global#$pkgver#\$_pkgver
 replace#global#${pkgver}#\${_pkgver}
 addline#global#_pkgver=#pkgver=\${_pkgver}+icedream.1

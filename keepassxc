@@ -8,4 +8,4 @@ patch#pkgbuild#../keepassxc.patches/pkgbuild-13865.patch
 replace#global#^pkgver=#_orig_pkgver=
 replace#global#$pkgver#\$_orig_pkgver
 replace#global#${pkgver}#\${_orig_pkgver}
-addline#global#_orig_pkgver=#pkgver=\${_orig_pkgver}+icedream.1
+addline#global#_orig_pkgver=#pkgver=\${_orig_pkgver}+icedream.2
